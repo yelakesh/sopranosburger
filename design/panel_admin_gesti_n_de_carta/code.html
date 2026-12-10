@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soprano&#39;s Burger — Panel Admin: Gestión de Carta</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D4A353',
+        'on-accent': '#1A1205',
+        'crimson': '#9E1B24',
+        'on-crimson': '#FFFFFF',
+        'success': '#34D399',
+        'on-success': '#042F1E',
+        'warning': '#FBBF24',
+        'on-warning': '#271700',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFEDEB',
+        'light-secondary': '#7A5520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5DFB8',
+        'light-on-secondary-container': '#2B1B04',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F2',
+        'light-on-background': '#1C1614',
+        'light-surface': '#FAF6F2',
+        'light-surface-dim': '#EAE1DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE7',
+        'light-surface-container': '#EDE4DC',
+        'light-surface-container-high': '#E6DBD2',
+        'light-surface-container-highest': '#DFD2C8',
+        'light-on-surface': '#1C1614',
+        'light-surface-variant': '#E6DBD2',
+        'light-on-surface-variant': '#52443E',
+        'light-outline': '#85746C',
+        'light-outline-variant': '#D5C5BC',
+        'dark-primary': '#E53945',
+        'dark-on-primary': '#101010',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFDAD7',
+        'dark-secondary': '#D4A353',
+        'dark-on-secondary': '#1A1205',
+        'dark-secondary-container': '#473416',
+        'dark-on-secondary-container': '#F5DFB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#110E0E',
+        'dark-on-background': '#F5EDE6',
+        'dark-surface': '#110E0E',
+        'dark-surface-dim': '#0C0909',
+        'dark-surface-bright': '#2E2525',
+        'dark-surface-container-lowest': '#0C0909',
+        'dark-surface-container-low': '#181313',
+        'dark-surface-container': '#211A1A',
+        'dark-surface-container-high': '#2B2222',
+        'dark-surface-container-highest': '#362B2B',
+        'dark-on-surface': '#F5EDE6',
+        'dark-surface-variant': '#362B2B',
+        'dark-on-surface-variant': '#D0C0B6',
+        'dark-outline': '#917E75',
+        'dark-outline-variant': '#3D3131',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Admin Compartido (copiado verbatim) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] border-r border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="#inicio" class="flex items-center">
+          <svg width="196" height="48" viewBox="0 0 196 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Soprano&#39;s Burger">
+            <rect x="1" y="1" width="194" height="46" rx="3" fill="#0C0909" stroke="#D4A353" stroke-width="1.5"></rect>
+            <rect x="5" y="5" width="4" height="38" fill="#9E1B24"></rect>
+            <text x="18" y="16" fill="#D4A353" font-family="Oswald, sans-serif" font-size="10" font-weight="700" letter-spacing="3">THE</text>
+            <text x="18" y="37" fill="#F5EDE6" font-family="Oswald, sans-serif" font-size="23" font-weight="700" letter-spacing="0.5">SOPRANO&#39;S</text>
+            <rect x="138" y="11" width="48" height="26" rx="2" fill="#9E1B24"></rect>
+            <text x="162" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BURGER</text>
+          </svg>
+        </a>
+
+        <div class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Tony S.</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Panel Privado</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-crimson text-on-crimson uppercase">Admin</span>
+        </div>
+
+        <nav aria-label="Navegación de administración" class="flex flex-col gap-gutter-xs">
+          <a href="#reservas" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">Reservas</span>
+          </a>
+          <a href="#carta-crud" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container text-dark-on-surface border-l-2 border-accent">
+            <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">Gestión de Carta</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-lg border-t border-dark-outline-variant">
+        <a href="#web-publica" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Ver web pública</span>
+        </a>
+        <button type="button" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-error hover:bg-dark-error-container hover:text-dark-on-error-container text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal: CRUD Secciones y Platos -->
+    <main id="carta-crud" class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <header class="flex items-end justify-between gap-gutter-lg border-b border-dark-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+            Carta editable · Supabase CRUD
+          </span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-dark-on-surface uppercase">
+            Secciones y Platos de la Carta
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-new-section" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-11 rounded border border-dark-outline-variant text-dark-on-surface hover:border-accent font-label uppercase">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">create_new_folder</span>
+            <span data-design-text-token="label-md" class="text-label-md">Nueva sección</span>
+          </button>
+          <button id="btn-new-dish" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-11 rounded bg-crimson text-on-crimson hover:bg-dark-primary-container font-label uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="text-label-md">Añadir plato</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Aviso de Confirmación -->
+      <div id="menu-toast" class="hidden p-gutter-md rounded-md border border-success bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0" aria-hidden="true">check_circle</span>
+          <span id="menu-toast-text" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+            Cambios guardados en la carta pública.
+          </span>
+        </div>
+        <button id="menu-toast-close" type="button" aria-label="Cerrar aviso" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- CRUD de Secciones -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">
+            Secciones activas
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+            Cada plato pertenece a una sección de la carta
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <article class="p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface-container flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Entrantes</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">02 platos asignados</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Editar sección Entrantes" class="w-9 h-9 inline-flex items-center justify-center rounded border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-accent">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Eliminar sección Entrantes" class="w-9 h-9 inline-flex items-center justify-center rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface-container flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Hamburguesas</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">03 platos asignados</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Editar sección Hamburguesas" class="w-9 h-9 inline-flex items-center justify-center rounded border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-accent">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Eliminar sección Hamburguesas" class="w-9 h-9 inline-flex items-center justify-center rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface-container flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Postres</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">02 platos asignados</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Editar sección Postres" class="w-9 h-9 inline-flex items-center justify-center rounded border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-accent">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Eliminar sección Postres" class="w-9 h-9 inline-flex items-center justify-center rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Formulario Nuevo Plato (Oculto por defecto) -->
+      <section id="dish-form-panel" class="hidden p-gutter-lg rounded-md border-2 border-accent bg-dark-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">Añadir nuevo plato</h2>
+          <button id="dish-form-close" type="button" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-12 gap-gutter-md items-end">
+          <div class="col-span-4 flex flex-col gap-gutter-xs">
+            <label for="dish-name" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">Nombre del plato</label>
+            <input id="dish-name" type="text" placeholder="Ej. La Silvio Dante" class="min-h-11 px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface">
+          </div>
+          <div class="col-span-3 flex flex-col gap-gutter-xs">
+            <label for="dish-section" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">Sección</label>
+            <select id="dish-section" class="min-h-11 px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface">
+              <option value="Entrantes">Entrantes</option>
+              <option value="Hamburguesas" selected>Hamburguesas</option>
+              <option value="Postres">Postres</option>
+            </select>
+          </div>
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <label for="dish-price" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">Precio (€)</label>
+            <input id="dish-price" type="text" value="16,90 €" class="min-h-11 px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono">
+          </div>
+          <div class="col-span-3">
+            <button id="dish-save" type="button" class="w-full min-h-11 px-gutter-lg rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container">
+              <span data-design-text-token="label-md" class="text-label-md">Guardar plato</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Listado CRUD de Platos -->
+      <section class="rounded-md border border-dark-outline-variant bg-dark-surface-container overflow-hidden">
+        <div class="p-gutter-lg border-b border-dark-outline-variant flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">
+            Platos publicados
+          </h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">07 platos totales</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container-low">
+                <th class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase">Plato</span></th>
+                <th class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase">Sección</span></th>
+                <th class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase">Precio</span></th>
+                <th class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant">
+              <tr>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYn4pnukvkUrd6YhzkPJa1IfzqgWjfPuAtFko96t_v4-f4I4AxCzK_9Pf8BV0rpIKTN7jAGMNEJfnwPJ1os-PQjIRLPghNdqMF09anCQ0Yk6vaUVHsT4Ao3Jzfkc82pYmwcKo16JTVH9aiTQjupdssqIfszAV_rbvCXEuBx-juzw57n2iA2NACspQyRzvqw1s9nHfltIzlVRuR9H-_hD4lDvziSXaXE4VZbYqzIKzhNsOPVhYhwX1CUDtF_k5O" alt="La Tony Soprano" class="w-14 h-12 object-cover rounded shrink-0">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">La Tony Soprano</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Doble smash madurada, capicola y provolone ahumado</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm uppercase">Hamburguesas</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">16,50 €</span></td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="px-gutter-md py-gutter-xs min-h-9 rounded border border-dark-outline-variant text-dark-on-surface hover:border-accent font-label uppercase"><span data-design-text-token="label-md" class="text-label-md">Editar</span></button>
+                    <button type="button" class="px-gutter-md py-gutter-xs min-h-9 rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container font-label uppercase"><span data-design-text-token="label-md" class="text-label-md">Eliminar</span></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBaKzTIq0Sv-JIfnSl1HL57-XME-zvzFANJIqaoEgJERWkIN4J2NfbLu7l88iafnLHkSJ54zpphpbum7yV3Ibfgca2Unb8YfODvjzAU8mWhuj67DO94CjjcMRGOISZcFl2YiVTFlS3RMZRaWhI0XR37o8P5MjICnegTfNCaSlLyVTdubiJZTLuNETz2JVa8tvpOSVaqoPnwccRN8c3CE7Xj_BVj3rNwTzCDyrVJ7WpmVvd6LsoVHDPPBU6RdGGsMSPD77-" alt="Provolone de Satriale&#39;s" class="w-14 h-12 object-cover rounded shrink-0">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Provolone de Satriale&#39;s</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Fundido al horno de leña con orégano y focaccia</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm uppercase">Entrantes</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">12,00 €</span></td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="px-gutter-md py-gutter-xs min-h-9 rounded border border-dark-outline-variant text-dark-on-surface hover:border-accent font-label uppercase"><span data-design-text-token="label-md" class="text-label-md">Editar</span></button>
+                    <button type="button" class="px-gutter-md py-gutter-xs min-h-9 rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container font-label uppercase"><span data-design-text-token="label-md" class="text-label-md">Eliminar</span></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgIFryrZagPwNlPPrgzGqQzxFzDPKF7T7ugM48oJmIvUR20pgE9o4541s4w5qM9kpfssaNDJJ6_LZtnZaAnbQlM2G0LJWd2uUNKmXKFqLUvB1dvMiurg8mDr1xUSCgXR6LhaKXJ8QMH2z5g9a5YazIqafUcInhosVVPIxuuvxjPLvXdwoUgkHbBth0_obKPS0Vf5Uww_ubb9UZ7uZzT3nkoTAhgD-3NW_OQoRuHLtLXzeCF1hy-3LKu4QnyEnsgx9WEg" alt="Tiramisú Nuovo Vesuvio" class="w-14 h-12 object-cover rounded shrink-0">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Tiramisú Nuovo Vesuvio</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Mascarpone artesanal, espresso doble y cacao amargo</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm uppercase">Postres</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">8,90 €</span></td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="px-gutter-md py-gutter-xs min-h-9 rounded border border-dark-outline-variant text-dark-on-surface hover:border-accent font-label uppercase"><span data-design-text-token="label-md" class="text-label-md">Editar</span></button>
+                    <button type="button" class="px-gutter-md py-gutter-xs min-h-9 rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container font-label uppercase"><span data-design-text-token="label-md" class="text-label-md">Eliminar</span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var panel = document.getElementById('dish-form-panel');
+      var toast = document.getElementById('menu-toast');
+      var toastText = document.getElementById('menu-toast-text');
+
+      document.getElementById('btn-new-dish').addEventListener('click', function () {
+        panel.classList.remove('hidden');
+      });
+
+      document.getElementById('dish-form-close').addEventListener('click', function () {
+        panel.classList.add('hidden');
+      });
+
+      document.getElementById('dish-save').addEventListener('click', function () {
+        var name = document.getElementById('dish-name').value || 'Nuevo plato';
+        var sec = document.getElementById('dish-section').value;
+        panel.classList.add('hidden');
+        toastText.textContent = 'Plato "' + name + '" guardado en la sección ' + sec + '.';
+        toast.classList.remove('hidden');
+      });
+
+      document.getElementById('menu-toast-close').addEventListener('click', function () {
+        toast.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

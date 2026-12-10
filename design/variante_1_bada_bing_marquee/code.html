@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soprano&#39;s Burger — Variante 1: Bada Bing Marquee</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D4A353',
+        'on-accent': '#1A1205',
+        'crimson': '#9E1B24',
+        'on-crimson': '#FFFFFF',
+        'success': '#34D399',
+        'on-success': '#042F1E',
+        'warning': '#FBBF24',
+        'on-warning': '#271700',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFEDEB',
+        'light-secondary': '#7A5520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5DFB8',
+        'light-on-secondary-container': '#2B1B04',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F2',
+        'light-on-background': '#1C1614',
+        'light-surface': '#FAF6F2',
+        'light-surface-dim': '#EAE1DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE7',
+        'light-surface-container': '#EDE4DC',
+        'light-surface-container-high': '#E6DBD2',
+        'light-surface-container-highest': '#DFD2C8',
+        'light-on-surface': '#1C1614',
+        'light-surface-variant': '#E6DBD2',
+        'light-on-surface-variant': '#52443E',
+        'light-outline': '#85746C',
+        'light-outline-variant': '#D5C5BC',
+        'dark-primary': '#E53945',
+        'dark-on-primary': '#101010',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFDAD7',
+        'dark-secondary': '#D4A353',
+        'dark-on-secondary': '#1A1205',
+        'dark-secondary-container': '#473416',
+        'dark-on-secondary-container': '#F5DFB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#110E0E',
+        'dark-on-background': '#F5EDE6',
+        'dark-surface': '#110E0E',
+        'dark-surface-dim': '#0C0909',
+        'dark-surface-bright': '#2E2525',
+        'dark-surface-container-lowest': '#0C0909',
+        'dark-surface-container-low': '#181313',
+        'dark-surface-container': '#211A1A',
+        'dark-surface-container-high': '#2B2222',
+        'dark-surface-container-highest': '#362B2B',
+        'dark-on-surface': '#F5EDE6',
+        'dark-surface-variant': '#362B2B',
+        'dark-on-surface-variant': '#D0C0B6',
+        'dark-outline': '#917E75',
+        'dark-outline-variant': '#3D3131',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Cinematográfico -->
+    <header class="sticky top-0 z-40 border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Logo Rediseñado: Homenaje Directo The Sopranos (SVG + Lockup) -->
+        <a href="#inicio" class="flex items-center gap-gutter-md group">
+          <svg width="196" height="48" viewBox="0 0 196 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Soprano&#39;s Burger">
+            <rect x="1" y="1" width="194" height="46" rx="3" fill="#0C0909" stroke="#D4A353" stroke-width="1.5"></rect>
+            <rect x="5" y="5" width="4" height="38" fill="#9E1B24"></rect>
+            <text x="18" y="16" fill="#D4A353" font-family="Oswald, sans-serif" font-size="10" font-weight="700" letter-spacing="3">THE</text>
+            <text x="18" y="37" fill="#F5EDE6" font-family="Oswald, sans-serif" font-size="23" font-weight="700" letter-spacing="0.5">SOPRANO&#39;S</text>
+            <rect x="138" y="11" width="48" height="26" rx="2" fill="#9E1B24"></rect>
+            <text x="162" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BURGER</text>
+          </svg>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-xl">
+          <a href="#carta" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface hover:text-accent uppercase tracking-wider transition-colors duration-state-change">
+            La Carta
+          </a>
+          <a href="#reservas" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change">
+            Salón Privado
+          </a>
+          <a href="#historia" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change">
+            La Famiglia
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded border border-dark-outline-variant bg-transparent text-dark-on-surface font-label uppercase tracking-wider hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Entrar</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Reservar mesa</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio" class="flex-1 flex flex-col">
+
+      <!-- Hero Split Asimétrico 60/40 -->
+      <section class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+        <div class="max-w-7xl mx-auto grid grid-cols-12">
+          <!-- Columna Izquierda: Tipografía Brutal y Acción -->
+          <div class="col-span-5 px-gutter-xl py-section flex flex-col justify-between gap-gutter-xl border-r border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+                  Bada Bing Grill · Est. 1999
+                </span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface uppercase text-balance">
+                Una oferta que no podrás rechazar.
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+                Cortes de vaca madurados 45 días a la brasa de carbón, provolone fundido al horno de leña y cócteles nocturnos en el corazón de Chamberí.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restaurant</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Reservar mesa</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#carta" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded bg-accent text-on-accent font-label uppercase tracking-wider hover:bg-dark-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Ver carta</span>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">13:00 – 16:00</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Servicio de mediodía</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">20:00 – 00:00</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Turnos de noche</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Fotografía Full-Bleed con Pie Editorial -->
+          <div class="col-span-7 relative flex flex-col justify-between bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBglxM7NN597nBlDCyfHxNg_Tj_A8aw-C1qUheEKK74on1JYa7qz0G8R5VwMWSakmr4zu-JjVDeTBrTFlBKBTEuJny7dS64aC9XFtXhY0ZU4JOqwPuaxegYKohn6aSDq7LAp7_-XQurJ1bBnQv0FkAOA_b2kyHejFDC6JjuRQ_dS7qHhwrV7ApwbnMCkZepoJ8K3uucgHCoBwyE1c_1P-dgDo9EbhIrnnGnv4HFj-lbGvbb76QiywyOYrl-i91_" alt="La Tony Soprano en mesa de club privado" class="w-full h-[540px] object-cover">
+            <div class="px-gutter-xl py-gutter-md bg-dark-surface-container-low border-t border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label uppercase tracking-wider">
+                  <span data-design-text-token="label-md" class="text-label-md">Plato del Capo</span>
+                </span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">
+                  La Tony Soprano — Doble Dry-Aged &amp; Capicola
+                </span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">16,50 €</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carta Completa Estilo Magazine Horizontal -->
+      <section id="carta" class="max-w-7xl mx-auto w-full px-gutter-xl py-section flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-lg border-b border-dark-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+              Menú editable en tiempo real
+            </span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-dark-on-surface uppercase">
+              La Carta de Soprano&#39;s
+            </h2>
+          </div>
+
+          <div role="tablist" aria-label="Secciones de la carta" class="flex items-center gap-gutter-sm">
+            <button data-filter="todas" aria-pressed="true" type="button" class="menu-filter inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-crimson text-on-crimson font-label uppercase tracking-wider">
+              <span data-design-text-token="label-md" class="text-label-md">Todas</span>
+            </button>
+            <button data-filter="entrantes" aria-pressed="false" type="button" class="menu-filter inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label uppercase tracking-wider">
+              <span data-design-text-token="label-md" class="text-label-md">Entrantes</span>
+            </button>
+            <button data-filter="hamburguesas" aria-pressed="false" type="button" class="menu-filter inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label uppercase tracking-wider">
+              <span data-design-text-token="label-md" class="text-label-md">Hamburguesas</span>
+            </button>
+            <button data-filter="postres" aria-pressed="false" type="button" class="menu-filter inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label uppercase tracking-wider">
+              <span data-design-text-token="label-md" class="text-label-md">Postres</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Entrantes (ambos con foto) -->
+        <div data-section="entrantes" class="menu-section flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface uppercase">Entrantes</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">02 platos</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="h-full flex gap-gutter-lg p-gutter-md bg-dark-surface-container border border-dark-outline-variant rounded-md items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRD65uwYe6NTvEsdibgQJ8Fkh77ea3gpn6SKRX78c5nnAzR-2PUtYFgr6iD44s0oC5PoKiRdNd7mXvegWG9snnoGbNDyhU0_w15Do85MfQP8XC13KGNxQ85gzxlKFCHAb_VYZ_1wrmXK1FW51zkp5rC8zpIT1pOqjuLxzCv2wbstuUo5x5aRnE3L90ABP_fQzJAMROSAY6ieo68gXyn1_H5vyKqyAARNV79EM-yRPiy5nJ7jNoBlWC8rvfEWX5" alt="Arancini del Padrino" class="w-40 h-32 object-cover rounded shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">Arancini del Padrino</h4>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">11,50 €</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Risotto crujiente al ragú de carrillera sobre salsa marinara de la nonna y parmigiano 24 meses.
+                </p>
+              </div>
+            </article>
+
+            <article class="h-full flex gap-gutter-lg p-gutter-md bg-dark-surface-container border border-dark-outline-variant rounded-md items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBaKzTIq0Sv-JIfnSl1HL57-XME-zvzFANJIqaoEgJERWkIN4J2NfbLu7l88iafnLHkSJ54zpphpbum7yV3Ibfgca2Unb8YfODvjzAU8mWhuj67DO94CjjcMRGOISZcFl2YiVTFlS3RMZRaWhI0XR37o8P5MjICnegTfNCaSlLyVTdubiJZTLuNETz2JVa8tvpOSVaqoPnwccRN8c3CE7Xj_BVj3rNwTzCDyrVJ7WpmVvd6LsoVHDPPBU6RdGGsMSPD77-" alt="Provolone de Satriale&#39;s" class="w-40 h-32 object-cover rounded shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">Provolone de Satriale&#39;s</h4>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">12,00 €</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Queso provolone fundido al horno de leña con orégano silvestre, guindilla calabresa y focaccia tostada.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Hamburguesas -->
+        <div data-section="hamburguesas" class="menu-section flex flex-col gap-gutter-md pt-gutter-lg border-t border-dark-outline-variant">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface uppercase">Hamburguesas de Autor</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">03 platos</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full flex flex-col bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYn4pnukvkUrd6YhzkPJa1IfzqgWjfPuAtFko96t_v4-f4I4AxCzK_9Pf8BV0rpIKTN7jAGMNEJfnwPJ1os-PQjIRLPghNdqMF09anCQ0Yk6vaUVHsT4Ao3Jzfkc82pYmwcKo16JTVH9aiTQjupdssqIfszAV_rbvCXEuBx-juzw57n2iA2NACspQyRzvqw1s9nHfltIzlVRuR9H-_hD4lDvziSXaXE4VZbYqzIKzhNsOPVhYhwX1CUDtF_k5O" alt="La Tony Soprano" class="w-full h-52 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-wider">Especialidad</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">16,50 €</span>
+                </div>
+                <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">La Tony Soprano</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Doble smash de vaca madurada, capicola crujiente, provolone ahumado y alioli de pimienta negra.
+                </p>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQfGlWgv7YMbBAo2dnD30XB5SiXkpxlWT_ob_2hHuWZXzQ3XDPs8Z_BJqQLMqsoOfYrvp0qgTFEVKS_tVS6i-vkOKheQ6oJ99fGMRzxoKGbgWHdSBolUMICKeZINTC70gTijY4rrAU_XER7kdBtxt1wtY0A5DckZXx4DTjzRV2hS-lBRPgIx2hFfDEh7JLsKVf3Qb6mfrqxSXr8cmzjMLIoZebjcW4m3paEUcBjl-oCBaz4Rq4MQ8AlaJggz1myg" alt="La Paulie Gualtieri" class="w-full h-52 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase tracking-wider">Dry-Aged</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">15,90 €</span>
+                </div>
+                <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">La Paulie Gualtieri</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  200 g de chuletón picado, gorgonzola dolce fundido, mantequilla de ajo asado y nueces caramelizadas.
+                </p>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col bg-dark-surface-container border border-dark-outline-variant rounded-md overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpJBvihBkZCiSjd_rtUoYtP-pcgqdhffoGTmtWkYPCgkJBPeEQRIEQgDiDRCHi-3c4E-VWbJRcxbBTWpGPKPya44SlOS2jyHTNox-f9lO9rJpW_lAxHbU1BRMoJ6A0bQ2SmwOxFsZzl-crfhQqaM2oQz8aWkAaDJEvZrXezvxg0qDU--OZ-r9r1zqgaJEAiMM9uIjxifxV6lpG5dDsUsmY3eCDuesd4xUwCrMvl13HV3SRA4jSHvp0E6tv-eSIuOA" alt="La Carmela Vesuvio" class="w-full h-52 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase tracking-wider">Clásica</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">15,50 €</span>
+                </div>
+                <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">La Carmela Vesuvio</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Vaca vieja a la brasa, mermelada de tomate San Marzano, mozzarella fior di latte y pesto fresco.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Postres (ambos con foto) -->
+        <div data-section="postres" class="menu-section flex flex-col gap-gutter-md pt-gutter-lg border-t border-dark-outline-variant">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface uppercase">Postres</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">02 platos</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="h-full flex gap-gutter-lg p-gutter-md bg-dark-surface-container border border-dark-outline-variant rounded-md items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0BtiOph7bSmMOot9ctBCLZFBD-eWRlb_WazHT-PIYpcvSL7JuC0T57I3MBf4Ubz0D_KKR5oDUpjfzqvgE2obT36ZZ3pXa4D7Snv-BANrTRsUGeobxtDJyEd6s048fj6pv0w4UhPmmsqvAlg7DAlBqcxV9bCELIOJj10z0s0HgelW8PVrEv6GbHABWHEt9xOXA_QKtQclaGtmPUUzNITXGYJAiJuaU3vGWSV7s_BRNR3BVp_SPkRJ8VQ-A-yhb" alt="Cannoli del Club" class="w-40 h-32 object-cover rounded shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">Cannoli del Club</h4>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">8,50 €</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Masa crujiente rellena al momento de ricotta dulce, pistacho de Bronte y virutas de chocolate negro.
+                </p>
+              </div>
+            </article>
+
+            <article class="h-full flex gap-gutter-lg p-gutter-md bg-dark-surface-container border border-dark-outline-variant rounded-md items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzaR3ZvAkgDSiDInNSDUUfdu3uozERA3piQpOL9SPTUCZW1-le0-JvlvsxQMUbjEkupivkLSe0EF14ZgYG15eZPtQtoh0J_1eNb6zUpmvU5OKQ8U_9aRyudqc0BBmPMWmLsxvQYU1p2IzPfD2q5X1oHwFU36wV5pUYNZ3efDRfZs-QjyK2ONFWptS1m2quoc1AHr9SUv_jUgvml5vpAAhUFtldQU-OueKKHRg1m68bQRHSKCDQsSxq2pOD1YPBSLQDPQ" alt="Tiramisú Nuovo Vesuvio" class="w-40 h-32 object-cover rounded shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">Tiramisú Nuovo Vesuvio</h4>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">8,90 €</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Crema de mascarpone, espresso doble napolitano, cacao amargo y un toque de amaretto.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Reservas -->
+      <section id="reservas" class="border-t border-dark-outline-variant bg-dark-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">Acceso de clientes</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-dark-on-surface uppercase">Asegura tu mesa para esta noche</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Inicia sesión como cliente para elegir fecha, franja horaria y confirmar tu reserva sin solapamientos.</p>
+          </div>
+          <button type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md min-h-[48px] rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Entrar y reservar</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="historia" class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Soprano&#39;s Burger · Calle de los Soprano, 44 · Chamberí</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Mar–Dom · 13:00–16:00 / 20:00–00:00</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var filterButtons = document.querySelectorAll('.menu-filter');
+      var sections = document.querySelectorAll('.menu-section');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            var isSelected = b === btn;
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              b.classList.remove('bg-dark-surface-container', 'border', 'border-dark-outline-variant', 'text-dark-on-surface-variant');
+              b.classList.add('bg-crimson', 'text-on-crimson');
+            } else {
+              b.classList.remove('bg-crimson', 'text-on-crimson');
+              b.classList.add('bg-dark-surface-container', 'border', 'border-dark-outline-variant', 'text-dark-on-surface-variant');
+            }
+          });
+          sections.forEach(function (sec) {
+            var secName = sec.getAttribute('data-section');
+            if (target === 'todas' || secName === target) { sec.classList.remove('hidden'); }
+            else { sec.classList.add('hidden'); }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

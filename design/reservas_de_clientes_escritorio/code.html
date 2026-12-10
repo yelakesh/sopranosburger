@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soprano&#39;s Burger — Reservas de Clientes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D4A353',
+        'on-accent': '#1A1205',
+        'crimson': '#9E1B24',
+        'on-crimson': '#FFFFFF',
+        'success': '#34D399',
+        'on-success': '#042F1E',
+        'warning': '#FBBF24',
+        'on-warning': '#271700',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFEDEB',
+        'light-secondary': '#7A5520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5DFB8',
+        'light-on-secondary-container': '#2B1B04',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F2',
+        'light-on-background': '#1C1614',
+        'light-surface': '#FAF6F2',
+        'light-surface-dim': '#EAE1DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE7',
+        'light-surface-container': '#EDE4DC',
+        'light-surface-container-high': '#E6DBD2',
+        'light-surface-container-highest': '#DFD2C8',
+        'light-on-surface': '#1C1614',
+        'light-surface-variant': '#E6DBD2',
+        'light-on-surface-variant': '#52443E',
+        'light-outline': '#85746C',
+        'light-outline-variant': '#D5C5BC',
+        'dark-primary': '#E53945',
+        'dark-on-primary': '#101010',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFDAD7',
+        'dark-secondary': '#D4A353',
+        'dark-on-secondary': '#1A1205',
+        'dark-secondary-container': '#473416',
+        'dark-on-secondary-container': '#F5DFB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#110E0E',
+        'dark-on-background': '#F5EDE6',
+        'dark-surface': '#110E0E',
+        'dark-surface-dim': '#0C0909',
+        'dark-surface-bright': '#2E2525',
+        'dark-surface-container-lowest': '#0C0909',
+        'dark-surface-container-low': '#181313',
+        'dark-surface-container': '#211A1A',
+        'dark-surface-container-high': '#2B2222',
+        'dark-surface-container-highest': '#362B2B',
+        'dark-on-surface': '#F5EDE6',
+        'dark-surface-variant': '#362B2B',
+        'dark-on-surface-variant': '#D0C0B6',
+        'dark-outline': '#917E75',
+        'dark-outline-variant': '#3D3131',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Compartido Bada Bing Marquee -->
+    <header class="sticky top-0 z-40 border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#inicio" class="flex items-center gap-gutter-md">
+          <svg width="196" height="48" viewBox="0 0 196 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Soprano&#39;s Burger">
+            <rect x="1" y="1" width="194" height="46" rx="3" fill="#0C0909" stroke="#D4A353" stroke-width="1.5"></rect>
+            <rect x="5" y="5" width="4" height="38" fill="#9E1B24"></rect>
+            <text x="18" y="16" fill="#D4A353" font-family="Oswald, sans-serif" font-size="10" font-weight="700" letter-spacing="3">THE</text>
+            <text x="18" y="37" fill="#F5EDE6" font-family="Oswald, sans-serif" font-size="23" font-weight="700" letter-spacing="0.5">SOPRANO&#39;S</text>
+            <rect x="138" y="11" width="48" height="26" rx="2" fill="#9E1B24"></rect>
+            <text x="162" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BURGER</text>
+          </svg>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-xl">
+          <a href="#carta" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface uppercase tracking-wider">
+            La Carta
+          </a>
+          <a href="#reservas" data-design-text-token="label-lg" class="font-label text-label-lg text-accent uppercase tracking-wider">
+            Mis Reservas
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">account_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Marco Bellini</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container uppercase">Cliente</span>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label uppercase">
+            <span data-design-text-token="label-md" class="text-label-md">Salir</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="reservas" class="flex-1 max-w-7xl mx-auto w-full px-gutter-xl py-section flex flex-col gap-gutter-xl">
+
+      <!-- Cabecera de Sección -->
+      <div class="flex items-end justify-between gap-gutter-lg border-b border-dark-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+            Zona privada de cliente · Ruta protegida
+          </span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-dark-on-surface uppercase">
+            Reserva tu mesa en el salón
+          </h1>
+        </div>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Comprobación de disponibilidad y validación de solapamientos en tiempo real.
+        </span>
+      </div>
+
+      <!-- Mensaje de Confirmación Dinámico -->
+      <div id="booking-toast" class="hidden p-gutter-md rounded-md border border-success bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0" aria-hidden="true">check_circle</span>
+          <span id="booking-toast-text" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+            Reserva confirmada. Te esperamos en Soprano&#39;s Burger.
+          </span>
+        </div>
+        <button id="booking-toast-close" type="button" aria-label="Cerrar aviso" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Grid Principal: Formulario Nueva Reserva (7 cols) + Mis Reservas (5 cols) -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Columna Izquierda: Selector de Fecha, Franja Horaria y Disponibilidad -->
+        <section class="col-span-7 p-gutter-xl rounded-md border border-dark-outline-variant bg-dark-surface-container flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">
+            Nueva reserva
+          </h2>
+
+          <!-- Paso 1: Fecha y Comensales -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="booking-date" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                1. Selecciona la fecha
+              </label>
+              <input id="booking-date" type="date" value="2026-12-12" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono focus:border-accent focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="booking-guests" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                2. Número de personas
+              </label>
+              <select id="booking-guests" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface focus:border-accent focus:ring-0">
+                <option value="2">2 personas</option>
+                <option value="4" selected>4 personas</option>
+                <option value="6">6 personas</option>
+                <option value="8">8 personas (Salón Privado)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Paso 2: Franjas Horarias con Disponibilidad -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                3. Franja horaria y disponibilidad
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                Duración estándar: 90 min
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" data-slot="13:30" data-available="4" class="slot-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:border-accent text-left transition-colors duration-state-change">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">13:30 H</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success uppercase">4 mesas libres</span>
+              </button>
+
+              <button type="button" data-slot="14:30" data-available="2" class="slot-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:border-accent text-left transition-colors duration-state-change">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">14:30 H</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase">2 mesas libres</span>
+              </button>
+
+              <button type="button" data-slot="20:30" data-available="3" class="slot-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:border-accent text-left transition-colors duration-state-change">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">20:30 H</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success uppercase">3 mesas libres</span>
+              </button>
+
+              <button type="button" data-slot="21:30" data-available="1" class="slot-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded border-2 border-accent bg-dark-surface-container-high text-left transition-colors duration-state-change">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">21:30 H</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase">1 mesa libre</span>
+              </button>
+
+              <button type="button" data-slot="22:30" data-available="0" disabled class="slot-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-lowest cursor-not-allowed text-left">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">22:30 H</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-error uppercase">Completo</span>
+              </button>
+
+              <button type="button" data-slot="23:15" data-available="5" class="slot-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-lowest hover:border-accent text-left transition-colors duration-state-change">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">23:15 H</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success uppercase">5 mesas libres</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Aviso de Validación de Solapamiento -->
+          <div id="overlap-warning" class="hidden p-gutter-md rounded border border-warning bg-dark-surface-container-lowest flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-warning shrink-0" aria-hidden="true">warning</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">
+              Ya tienes una reserva confirmada en esta fecha y franja horaria. Elige otro turno para evitar solapamientos.
+            </span>
+          </div>
+
+          <!-- Notas y Botón Confirmar -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="booking-notes" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+              Notas para el salón (opcional)
+            </label>
+            <input id="booking-notes" type="text" placeholder="Ej. Mesa reservada cerca de la barra o alergias" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline focus:border-accent focus:ring-0">
+          </div>
+
+          <button id="btn-create-booking" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Confirmar reserva</span>
+          </button>
+        </section>
+
+        <!-- Columna Derecha: Listado de Reservas del Cliente -->
+        <aside class="col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">
+              Tus reservas
+            </h2>
+            <span id="active-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">
+              02 activas
+            </span>
+          </div>
+
+          <div id="reservations-list" class="flex flex-col gap-gutter-md">
+            <!-- Reserva Activa 1 -->
+            <article class="reservation-card flex flex-col gap-gutter-sm p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface-container">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">Sáb 12 Dic · 21:30 H</span>
+                <span data-design-text-token="label-sm" class="status-badge inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success text-on-success font-label text-label-sm uppercase">
+                  Confirmada
+                </span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Mesa 04 — Salón Bada Bing</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">4 personas · Código #SB-4092</span>
+              </div>
+              <div class="pt-gutter-sm border-t border-dark-outline-variant flex justify-end">
+                <button type="button" class="cancel-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container hover:text-dark-on-error-container font-label uppercase transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Cancelar reserva</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Reserva Activa 2 -->
+            <article class="reservation-card flex flex-col gap-gutter-sm p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface-container">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">Vie 18 Dic · 20:30 H</span>
+                <span data-design-text-token="label-sm" class="status-badge inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success text-on-success font-label text-label-sm uppercase">
+                  Confirmada
+                </span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Mesa 02 — Reservado Satriale&#39;s</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">2 personas · Código #SB-4118</span>
+              </div>
+              <div class="pt-gutter-sm border-t border-dark-outline-variant flex justify-end">
+                <button type="button" class="cancel-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded border border-dark-outline-variant text-dark-error hover:bg-dark-error-container hover:text-dark-on-error-container font-label uppercase transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Cancelar reserva</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var selectedSlot = '21:30';
+      var slotBtns = document.querySelectorAll('.slot-btn');
+      var overlapWarning = document.getElementById('overlap-warning');
+      var toast = document.getElementById('booking-toast');
+      var toastText = document.getElementById('booking-toast-text');
+
+      slotBtns.forEach(function (btn) {
+        if (btn.disabled) return;
+        btn.addEventListener('click', function () {
+          selectedSlot = btn.getAttribute('data-slot');
+          slotBtns.forEach(function (b) {
+            if (b.disabled) return;
+            b.classList.remove('border-2', 'border-accent', 'bg-dark-surface-container-high');
+            b.classList.add('border', 'border-dark-outline-variant', 'bg-dark-surface-container-lowest');
+          });
+          btn.classList.remove('border', 'border-dark-outline-variant', 'bg-dark-surface-container-lowest');
+          btn.classList.add('border-2', 'border-accent', 'bg-dark-surface-container-high');
+
+          if (selectedSlot === '21:30' && document.getElementById('booking-date').value === '2026-12-12') {
+            overlapWarning.classList.remove('hidden');
+          } else {
+            overlapWarning.classList.add('hidden');
+          }
+        });
+      });
+
+      document.getElementById('btn-create-booking').addEventListener('click', function () {
+        var dateVal = document.getElementById('booking-date').value;
+        var guestsVal = document.getElementById('booking-guests').value;
+        if (selectedSlot === '21:30' && dateVal === '2026-12-12') {
+          overlapWarning.classList.remove('hidden');
+          return;
+        }
+        toastText.textContent = 'Reserva confirmada para el ' + dateVal + ' a las ' + selectedSlot + ' H (' + guestsVal + ' personas).';
+        toast.classList.remove('hidden');
+      });
+
+      document.getElementById('booking-toast-close').addEventListener('click', function () {
+        toast.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.cancel-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.reservation-card');
+          var badge = card.querySelector('.status-badge');
+          badge.textContent = 'Cancelada';
+          badge.classList.remove('bg-success', 'text-on-success');
+          badge.classList.add('bg-dark-error-container', 'text-dark-on-error-container');
+          btn.disabled = true;
+          btn.classList.add('opacity-50', 'cursor-not-allowed');
+          toastText.textContent = 'Reserva cancelada correctamente. La mesa vuelve a estar disponible.';
+          toast.classList.remove('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

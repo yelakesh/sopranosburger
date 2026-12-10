@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soprano&#39;s Burger — Salón Privado</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D4A353',
+        'on-accent': '#1A1205',
+        'crimson': '#9E1B24',
+        'on-crimson': '#FFFFFF',
+        'success': '#34D399',
+        'on-success': '#042F1E',
+        'warning': '#FBBF24',
+        'on-warning': '#271700',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFEDEB',
+        'light-secondary': '#7A5520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5DFB8',
+        'light-on-secondary-container': '#2B1B04',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F2',
+        'light-on-background': '#1C1614',
+        'light-surface': '#FAF6F2',
+        'light-surface-dim': '#EAE1DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE7',
+        'light-surface-container': '#EDE4DC',
+        'light-surface-container-high': '#E6DBD2',
+        'light-surface-container-highest': '#DFD2C8',
+        'light-on-surface': '#1C1614',
+        'light-surface-variant': '#E6DBD2',
+        'light-on-surface-variant': '#52443E',
+        'light-outline': '#85746C',
+        'light-outline-variant': '#D5C5BC',
+        'dark-primary': '#E53945',
+        'dark-on-primary': '#101010',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFDAD7',
+        'dark-secondary': '#D4A353',
+        'dark-on-secondary': '#1A1205',
+        'dark-secondary-container': '#473416',
+        'dark-on-secondary-container': '#F5DFB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#110E0E',
+        'dark-on-background': '#F5EDE6',
+        'dark-surface': '#110E0E',
+        'dark-surface-dim': '#0C0909',
+        'dark-surface-bright': '#2E2525',
+        'dark-surface-container-lowest': '#0C0909',
+        'dark-surface-container-low': '#181313',
+        'dark-surface-container': '#211A1A',
+        'dark-surface-container-high': '#2B2222',
+        'dark-surface-container-highest': '#362B2B',
+        'dark-on-surface': '#F5EDE6',
+        'dark-surface-variant': '#362B2B',
+        'dark-on-surface-variant': '#D0C0B6',
+        'dark-outline': '#917E75',
+        'dark-outline-variant': '#3D3131',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Compartido (Bada Bing Marquee) -->
+    <header class="sticky top-0 z-40 border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#inicio" class="flex items-center gap-gutter-md group">
+          <svg width="196" height="48" viewBox="0 0 196 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Soprano&#39;s Burger">
+            <rect x="1" y="1" width="194" height="46" rx="3" fill="#0C0909" stroke="#D4A353" stroke-width="1.5"></rect>
+            <rect x="5" y="5" width="4" height="38" fill="#9E1B24"></rect>
+            <text x="18" y="16" fill="#D4A353" font-family="Oswald, sans-serif" font-size="10" font-weight="700" letter-spacing="3">THE</text>
+            <text x="18" y="37" fill="#F5EDE6" font-family="Oswald, sans-serif" font-size="23" font-weight="700" letter-spacing="0.5">SOPRANO&#39;S</text>
+            <rect x="138" y="11" width="48" height="26" rx="2" fill="#9E1B24"></rect>
+            <text x="162" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BURGER</text>
+          </svg>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-xl">
+          <a href="#carta" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change">
+            La Carta
+          </a>
+          <a href="#salon" data-design-text-token="label-lg" class="font-label text-label-lg text-accent uppercase tracking-wider transition-colors duration-state-change">
+            Salón Privado
+          </a>
+          <a href="#historia" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change">
+            La Famiglia
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded border border-dark-outline-variant bg-transparent text-dark-on-surface font-label uppercase tracking-wider hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Entrar</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Reservar mesa</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="salon" class="flex-1 flex flex-col">
+
+      <!-- Hero Salón Privado -->
+      <section class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-6 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+              Reservados VIP · Puerta cerrada
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface uppercase text-balance">
+              El reservado del Capo. Cenas sin testigos.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+              Tres espacios privados tras cortinas de terciopelo para cenas de grupo, celebraciones o reuniones discretas. Servicio directo de parrilla y barra clásica.
+            </p>
+            <div class="flex items-center gap-gutter-md pt-gutter-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Solicitar reservado</span>
+              </button>
+              <a href="#menus-grupo" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded bg-accent text-on-accent font-label uppercase tracking-wider hover:bg-dark-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Ver menús de grupo</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="rounded-md overflow-hidden border border-dark-outline-variant bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBl8ScqV6dG-QZJW8TBPvMpZN0uICa60Tc0Owur-KeuGor6OcGIEG6sKAMvVJTOem8AWQjYN3kIAXmHb3h5SwNjcsKw53KhYTfzNeUwanYb5-e9xX3Bvkc4JZRHhjPT8ccbDJCt3fD1h_GcPoFyFwL1CaxlUa4w1w3IGkmefnDTaCarFSt-RmRn00zGzptdk4ROf2dELdj_L3EWJ3FHtcnFacW49JxlYNqCOeR0fHp0-JU2k1t2HfFe64M-op-vK4" alt="Mesa privada en el reservado VIP de Soprano&#39;s Burger" class="w-full h-[420px] object-cover">
+              <div class="px-gutter-lg py-gutter-md bg-dark-surface-container-low border-t border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">La Trastienda de Satriale&#39;s</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">Hasta 14 comensales</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Espacios Disponibles -->
+      <section class="max-w-7xl mx-auto w-full px-gutter-xl py-section flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between border-b border-dark-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+              Nuestros espacios
+            </span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-dark-on-surface uppercase">
+              Elige tu mesa privada
+            </h2>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+            Reserva directa con tu cuenta de cliente
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full p-gutter-xl rounded-md border border-dark-outline-variant bg-dark-surface-container flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm uppercase">
+                  4 – 6 personas
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">Booth VIP</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">
+                El Booth del Bada Bing
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Sofá semicircular de cuero rojo en esquina, luz tenue de latón y acceso prioritario a la coctelería clásica.
+              </p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant pt-gutter-sm border-t border-dark-outline-variant">
+              Turnos: 20:30 / 22:30 H
+            </span>
+          </article>
+
+          <article class="h-full p-gutter-xl rounded-md border-2 border-accent bg-dark-surface-container flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-crimson text-on-crimson font-label text-label-sm uppercase">
+                  6 – 8 personas
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">Más solicitado</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">
+                La Trastienda de Satriale&#39;s
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Mesa imperial de nogal aislada por cortina de terciopelo burdeos. Ideal para cerrar tratos o cenas íntimas.
+              </p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant pt-gutter-sm border-t border-dark-outline-variant">
+              Turnos: 14:00 / 21:30 H
+            </span>
+          </article>
+
+          <article class="h-full p-gutter-xl rounded-md border border-dark-outline-variant bg-dark-surface-container flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm uppercase">
+                  10 – 14 personas
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">Salón cerrado</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface uppercase">
+                Salón Nuovo Vesuvio
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Comedor privado completo con camarero exclusivo, música ambiental a medida y opción de menú cerrado.
+              </p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant pt-gutter-sm border-t border-dark-outline-variant">
+              Turnos: Mediodía y Noche
+            </span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Menús Cerrados de Grupo -->
+      <section id="menus-grupo" class="border-t border-dark-outline-variant bg-dark-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+              Gastronomía para grupos
+            </span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-dark-on-surface uppercase">
+              Menús de la Casa
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xl items-stretch">
+            <article class="h-full p-gutter-xl rounded-md border border-dark-outline-variant bg-dark-surface-container flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-baseline justify-between border-b border-dark-outline-variant pb-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Menú La Famiglia</h3>
+                  <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-accent tabular-nums">38,00 € / pers.</span>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs">
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Entrantes al centro: Arancini del Padrino y Provolone al horno</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Principal: Hamburguesa de autor a elegir con patatas trufadas</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Postre: Cannoli del Club o Tiramisú Nuovo Vesuvio</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Incluye 2 bebidas por comensal y café espresso</li>
+                </ul>
+              </div>
+              <button type="button" class="w-full min-h-11 rounded border border-dark-outline-variant text-dark-on-surface hover:border-accent font-label uppercase tracking-wider transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Reservar con Menú La Famiglia</span>
+              </button>
+            </article>
+
+            <article class="h-full p-gutter-xl rounded-md border border-accent bg-dark-surface-container flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-baseline justify-between border-b border-dark-outline-variant pb-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Menú El Padrino</h3>
+                  <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-accent tabular-nums">48,00 € / pers.</span>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs">
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Degustación completa de entrantes + tabla de embutidos italianos</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Principal: La Tony Soprano Doble Dry-Aged o corte especial de la semana</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Postre a elegir y copa de bienvenida Negroni o Amaretto Sour</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">• Barra libre de vino Sangiovese durante la cena</li>
+                </ul>
+              </div>
+              <button type="button" class="w-full min-h-11 rounded bg-crimson text-on-crimson hover:bg-dark-primary-container font-label uppercase tracking-wider transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Reservar con Menú El Padrino</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Compartido -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Soprano&#39;s Burger · Calle de los Soprano, 44 · Chamberí</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Mar–Dom · 13:00–16:00 / 20:00–00:00</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

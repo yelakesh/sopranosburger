@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soprano&#39;s Burger — Acceso y Registro de Clientes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D4A353',
+        'on-accent': '#1A1205',
+        'crimson': '#9E1B24',
+        'on-crimson': '#FFFFFF',
+        'success': '#34D399',
+        'on-success': '#042F1E',
+        'warning': '#FBBF24',
+        'on-warning': '#271700',
+        'light-primary': '#7A0012',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E1B24',
+        'light-on-primary-container': '#FFEDEB',
+        'light-secondary': '#7A5520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5DFB8',
+        'light-on-secondary-container': '#2B1B04',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F2',
+        'light-on-background': '#1C1614',
+        'light-surface': '#FAF6F2',
+        'light-surface-dim': '#EAE1DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE7',
+        'light-surface-container': '#EDE4DC',
+        'light-surface-container-high': '#E6DBD2',
+        'light-surface-container-highest': '#DFD2C8',
+        'light-on-surface': '#1C1614',
+        'light-surface-variant': '#E6DBD2',
+        'light-on-surface-variant': '#52443E',
+        'light-outline': '#85746C',
+        'light-outline-variant': '#D5C5BC',
+        'dark-primary': '#E53945',
+        'dark-on-primary': '#101010',
+        'dark-primary-container': '#9E1B24',
+        'dark-on-primary-container': '#FFDAD7',
+        'dark-secondary': '#D4A353',
+        'dark-on-secondary': '#1A1205',
+        'dark-secondary-container': '#473416',
+        'dark-on-secondary-container': '#F5DFB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#110E0E',
+        'dark-on-background': '#F5EDE6',
+        'dark-surface': '#110E0E',
+        'dark-surface-dim': '#0C0909',
+        'dark-surface-bright': '#2E2525',
+        'dark-surface-container-lowest': '#0C0909',
+        'dark-surface-container-low': '#181313',
+        'dark-surface-container': '#211A1A',
+        'dark-surface-container-high': '#2B2222',
+        'dark-surface-container-highest': '#362B2B',
+        'dark-on-surface': '#F5EDE6',
+        'dark-surface-variant': '#362B2B',
+        'dark-on-surface-variant': '#D0C0B6',
+        'dark-outline': '#917E75',
+        'dark-outline-variant': '#3D3131',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Minimalista de Acceso -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#inicio" class="flex items-center gap-gutter-md">
+          <svg width="196" height="48" viewBox="0 0 196 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Soprano&#39;s Burger">
+            <rect x="1" y="1" width="194" height="46" rx="3" fill="#0C0909" stroke="#D4A353" stroke-width="1.5"></rect>
+            <rect x="5" y="5" width="4" height="38" fill="#9E1B24"></rect>
+            <text x="18" y="16" fill="#D4A353" font-family="Oswald, sans-serif" font-size="10" font-weight="700" letter-spacing="3">THE</text>
+            <text x="18" y="37" fill="#F5EDE6" font-family="Oswald, sans-serif" font-size="23" font-weight="700" letter-spacing="0.5">SOPRANO&#39;S</text>
+            <rect x="138" y="11" width="48" height="26" rx="2" fill="#9E1B24"></rect>
+            <text x="162" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BURGER</text>
+          </svg>
+        </a>
+
+        <a href="#carta" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-dark-outline-variant text-dark-on-surface hover:border-accent font-label uppercase tracking-wider transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="text-label-md">Volver a la carta</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Contenido Centrado: Autenticación Supabase (Cliente / Admin) -->
+    <main class="flex-1 flex items-center justify-center px-gutter-xl py-section">
+      <div class="w-full max-w-5xl grid grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Columna Izquierda: Narrativa de Acceso -->
+        <div class="col-span-5 flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-md border border-dark-outline-variant bg-dark-surface-container-low">
+          <div class="flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-widest">
+              Control de acceso · Supabase Auth
+            </span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-dark-on-surface uppercase text-balance">
+              Entra en la lista de la casa.
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Regístrate como cliente para reservar mesa en segundos, comprobar franjas disponibles y gestionar o cancelar tus reservas activas.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-dark-outline-variant">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-accent shrink-0" aria-hidden="true">verified_user</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Rol Cliente (Acceso Público)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                  Asignado automáticamente al registrarte para gestionar tus reservas.
+                </span>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-sm pt-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Rol Admin (Ruta Protegida)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                  Asignado manualmente en base de datos para acceder al panel de gestión y carta.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta Login / Registro -->
+        <div class="col-span-7 p-gutter-xl rounded-md border border-dark-outline-variant bg-dark-surface-container flex flex-col gap-gutter-lg">
+          <!-- Selector Login / Registro -->
+          <div role="tablist" aria-label="Modo de acceso" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+            <button id="tab-login" type="button" role="tab" aria-selected="true" class="auth-tab min-h-[40px] rounded bg-crimson text-on-crimson font-label uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Iniciar sesión</span>
+            </button>
+            <button id="tab-register" type="button" role="tab" aria-selected="false" class="auth-tab min-h-[40px] rounded bg-transparent text-dark-on-surface-variant hover:text-dark-on-surface font-label uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Crear cuenta</span>
+            </button>
+          </div>
+
+          <!-- Formulario Login -->
+          <form id="form-login" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="login-email" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                Correo electrónico
+              </label>
+              <input id="login-email" type="email" placeholder="marco.bellini@correo.es" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline focus:border-accent focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                  Contraseña
+                </label>
+                <a href="#recuperar" data-design-text-token="body-sm" class="font-body text-body-sm text-accent hover:underline">
+                  ¿Olvidaste tu contraseña?
+                </a>
+              </div>
+              <input id="login-password" type="password" placeholder="••••••••••••" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline focus:border-accent focus:ring-0">
+            </div>
+
+            <button type="button" id="btn-login-submit" class="mt-gutter-sm w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded bg-crimson text-on-crimson font-label uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Entrar al salón</span>
+            </button>
+          </form>
+
+          <!-- Formulario Registro (Oculto por defecto) -->
+          <form id="form-register" class="hidden flex-col gap-gutter-md">
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-name" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                  Nombre completo
+                </label>
+                <input id="reg-name" type="text" placeholder="Marco Bellini" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline focus:border-accent focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-phone" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                  Teléfono
+                </label>
+                <input id="reg-phone" type="tel" placeholder="+34 612 345 678" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline focus:border-accent focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-email" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                Correo electrónico
+              </label>
+              <input id="reg-email" type="email" placeholder="marco.bellini@correo.es" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline focus:border-accent focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface uppercase">
+                Contraseña (mín. 8 caracteres)
+              </label>
+              <input id="reg-password" type="password" placeholder="••••••••••••" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline focus:border-accent focus:ring-0">
+            </div>
+
+            <button type="button" id="btn-register-submit" class="mt-gutter-sm w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded bg-accent text-on-accent font-label uppercase tracking-wider hover:bg-dark-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Crear cuenta de cliente</span>
+            </button>
+          </form>
+
+          <!-- Mensaje de confirmación interactivo -->
+          <div id="auth-feedback" class="hidden p-gutter-md rounded border border-success bg-dark-surface-container-lowest flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-success shrink-0" aria-hidden="true">check_circle</span>
+            <span id="auth-feedback-text" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+              Sesión iniciada correctamente. Redirigiendo a tus reservas...
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabLogin = document.getElementById('tab-login');
+      var tabRegister = document.getElementById('tab-register');
+      var formLogin = document.getElementById('form-login');
+      var formRegister = document.getElementById('form-register');
+      var feedback = document.getElementById('auth-feedback');
+      var feedbackText = document.getElementById('auth-feedback-text');
+
+      function switchTab(mode) {
+        feedback.classList.add('hidden');
+        if (mode === 'login') {
+          tabLogin.setAttribute('aria-selected', 'true');
+          tabRegister.setAttribute('aria-selected', 'false');
+          tabLogin.classList.add('bg-crimson', 'text-on-crimson');
+          tabLogin.classList.remove('bg-transparent', 'text-dark-on-surface-variant');
+          tabRegister.classList.remove('bg-crimson', 'text-on-crimson');
+          tabRegister.classList.add('bg-transparent', 'text-dark-on-surface-variant');
+          formLogin.classList.remove('hidden');
+          formLogin.classList.add('flex');
+          formRegister.classList.add('hidden');
+          formRegister.classList.remove('flex');
+        } else {
+          tabRegister.setAttribute('aria-selected', 'true');
+          tabLogin.setAttribute('aria-selected', 'false');
+          tabRegister.classList.add('bg-crimson', 'text-on-crimson');
+          tabRegister.classList.remove('bg-transparent', 'text-dark-on-surface-variant');
+          tabLogin.classList.remove('bg-crimson', 'text-on-crimson');
+          tabLogin.classList.add('bg-transparent', 'text-dark-on-surface-variant');
+          formRegister.classList.remove('hidden');
+          formRegister.classList.add('flex');
+          formLogin.classList.add('hidden');
+          formLogin.classList.remove('flex');
+        }
+      }
+
+      tabLogin.addEventListener('click', function () { switchTab('login'); });
+      tabRegister.addEventListener('click', function () { switchTab('register'); });
+
+      document.getElementById('btn-login-submit').addEventListener('click', function () {
+        feedbackText.textContent = 'Sesión iniciada como Marco Bellini (rol: cliente). Ya puedes reservar mesa.';
+        feedback.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-register-submit').addEventListener('click', function () {
+        feedbackText.textContent = 'Cuenta creada en Supabase con rol cliente. Revisa tu correo para confirmar.';
+        feedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

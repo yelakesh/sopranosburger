@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lowest: #0c0909;
+  --color-surface: #110e0e;
+  --color-low: #181313;
+  --color-container: #211a1a;
+  --color-high: #2b2222;
+  --color-text: #f5ede6;
+  --color-muted: #d0c0b6;
+  --color-outline: #3d3131;
+  --color-outline-strong: #917e75;
+  --color-accent: #d4a353;
+  --color-on-accent: #1a1205;
+  --color-crimson: #9e1b24;
+  --color-crimson-hover: #7f141c;
+  --color-success: #34d399;
+  --color-on-success: #042f1e;
+  --color-warning: #fbbf24;
+  --color-badge: #473416;
+  --color-on-badge: #f5dfb8;
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Commissioner', sans-serif;
+  --font-mono: 'Red Hat Mono', monospace;
+
+  /* Medidas en rem con base de 10px */
+  --spacing: 0.4rem;
+  --text-xs: 1.2rem;
+  --text-xs--line-height: 1.6rem;
+  --text-sm: 1.4rem;
+  --text-sm--line-height: 2.2rem;
+  --text-base: 1.6rem;
+  --text-base--line-height: 2.6rem;
+  --text-lg: 2rem;
+  --text-lg--line-height: 2.8rem;
+  --text-xl: 2.2rem;
+  --text-xl--line-height: 2.8rem;
+  --text-2xl: 2.8rem;
+  --text-2xl--line-height: 3.4rem;
+  --text-3xl: 3.6rem;
+  --text-3xl--line-height: 4.2rem;
+  --text-4xl: 4.8rem;
+  --text-4xl--line-height: 5.2rem;
+  --text-5xl: 6.4rem;
+  --text-5xl--line-height: 6.8rem;
+  --radius-sm: 0.2rem;
+  --radius-md: 0.8rem;
+  --container-md: 44.8rem;
+  --container-2xl: 67.2rem;
+  --container-7xl: 128rem;
+}
+
+@layer base {
+  html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface font-body text-base text-text antialiased;
+    color-scheme: dark;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold uppercase text-balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 0.2rem solid var(--color-accent);
+    outline-offset: 0.2rem;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded px-6 py-2 text-center text-sm font-semibold uppercase tracking-wider transition-colors disabled:opacity-50;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-8;
+  }
+  .btn-primary {
+    @apply btn bg-crimson text-white hover:bg-crimson-hover;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-on-accent hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-outline text-text hover:bg-high;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest text-accent;
+  }
+  .card {
+    @apply rounded-md border border-outline bg-container;
+  }
+  .input {
+    @apply min-h-11 w-full rounded border border-outline bg-lowest px-4 py-2 text-base text-text placeholder:text-outline-strong focus:border-accent;
+  }
+  .field-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+  .chip {
+    @apply min-h-10 rounded-full border border-outline bg-container px-4 text-xs font-semibold uppercase tracking-wider text-muted aria-pressed:border-crimson aria-pressed:bg-crimson aria-pressed:text-white;
+  }
+}
+
+dialog.modal {
+  margin: auto;
+  width: min(56rem, calc(100% - 3.2rem));
+}
+dialog.modal::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
