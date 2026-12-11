@@ -13,6 +13,7 @@ export async function fetchMenu() {
       .select('*, dishes(*)')
       .order('position')
       .order('id')
+      .order('is_featured', { referencedTable: 'dishes', ascending: false })
       .order('id', { referencedTable: 'dishes' }),
   );
 }

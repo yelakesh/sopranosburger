@@ -1,5 +1,5 @@
 import Link from '../router/Link.jsx';
-import MenuBoard from '../components/MenuBoard.jsx';
+import FeaturedMenu from '../components/FeaturedMenu.jsx';
 
 export default function Home() {
   return (
@@ -61,7 +61,7 @@ export default function Home() {
         </div>
       </section>
 
-      <MenuBoard />
+      <FeaturedMenu />
 
       <section className="border-t border-outline bg-low">
         <div className="wrap flex flex-col items-start gap-6 py-12 md:flex-row md:items-center md:justify-between">

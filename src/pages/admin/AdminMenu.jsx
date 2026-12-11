@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { deleteDish, deleteSection, fetchMenu, saveDish, saveSection } from '../../services/menu.js';
 import { errorMessage } from '../../lib/errors.js';
-import { formatPrice } from '../../lib/format.js';
 import ConfirmModal from '../../components/ConfirmModal.jsx';
 import Loading from '../../components/Loading.jsx';
 import Toast from '../../components/Toast.jsx';
 import SectionForm from './SectionForm.jsx';
 import DishForm from './DishForm.jsx';
+import MenuSection from './MenuSection.jsx';
 
 export default function AdminMenu() {
   const [sections, setSections] = useState(null);
@@ -29,8 +29,6 @@ export default function AdminMenu() {
   useEffect(() => {
     load();
   }, [load]);
-
-  const dishes = sections?.flatMap((item) => item.dishes.map((entry) => ({ ...entry, sectionName: item.name }))) ?? [];
 
   function closeForms() {
     setSection(null);
@@ -76,62 +74,36 @@ export default function AdminMenu() {
           <h1 className="text-3xl md:text-4xl">Secciones y platos</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn-ghost" onClick={() => setSection({})}>Nueva sección</button>
-          <button type="button" className="btn-primary" onClick={() => setDish({})} disabled={!sections?.length}>Añadir plato</button>
+          <button type="button" className="btn-accent" onClick={() => setSection({})}>+ Nueva sección</button>
+          <button type="button" className="btn-primary" onClick={() => setDish({})} disabled={!sections?.length}>+ Añadir plato</button>
         </div>
       </header>
 
       <Toast notice={notice} onClose={() => setNotice(null)} />
       {!sections && <Loading />}
+      {sections?.length === 0 && <p className="text-muted">Crea la primera sección para empezar la carta.</p>}
 
-      <section className="flex flex-col gap-4" aria-labelledby="sections-title">
-        <h2 id="sections-title" className="text-2xl">Secciones</h2>
-        <ul className="grid gap-4 md:grid-cols-3">
-          {sections?.map((item) => (
-            <li key={item.id} className="card flex flex-col gap-3 p-4">
-              <h3 className="text-lg">{item.name}</h3>
-              <p className="font-mono text-xs text-muted">Orden {item.position} · {item.dishes.length} platos</p>
-              <div className="flex gap-2">
-                <button type="button" className="btn-ghost" onClick={() => setSection(item)}>Editar</button>
-                <button type="button" className="btn-ghost" onClick={() => setToDelete({ type: 'section', item })}>Eliminar</button>
-              </div>
-            </li>
+      {sections?.length > 0 && (
+        <nav aria-label="Ir a una sección" className="flex flex-wrap gap-2">
+          {sections.map((item) => (
+            <a key={item.id} href={`#section-${item.id}`} className="chip inline-flex items-center">
+              {item.name} ({item.dishes.length})
+            </a>
           ))}
-        </ul>
-      </section>
+        </nav>
+      )}
 
-      <section className="card flex flex-col gap-4 p-4" aria-labelledby="dishes-title">
-        <h2 id="dishes-title" className="text-2xl">Platos publicados ({dishes.length})</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-2xl text-left text-sm">
-            <thead>
-              <tr className="field-label border-b border-outline">
-                {['Plato', 'Sección', 'Precio', 'Acciones'].map((title) => (
-                  <th key={title} scope="col" className="p-3">{title}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {dishes.map((item) => (
-                <tr key={item.id} className="border-b border-outline">
-                  <td className="p-3">
-                    <strong className="block">{item.name}</strong>
-                    <span className="text-muted">{item.description}</span>
-                  </td>
-                  <td className="p-3">{item.sectionName}</td>
-                  <td className="p-3 font-mono">{formatPrice(item.price)}</td>
-                  <td className="p-3">
-                    <div className="flex gap-2">
-                      <button type="button" className="btn-ghost" onClick={() => setDish(item)}>Editar</button>
-                      <button type="button" className="btn-ghost" onClick={() => setToDelete({ type: 'dish', item })}>Eliminar</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      {sections?.map((item) => (
+        <MenuSection
+          key={item.id}
+          section={item}
+          onAddDish={() => setDish({ section_id: item.id })}
+          onEditDish={setDish}
+          onDeleteDish={(entry) => setToDelete({ type: 'dish', item: entry })}
+          onEdit={() => setSection(item)}
+          onDelete={() => setToDelete({ type: 'section', item })}
+        />
+      ))}
 
       {section && (
         <SectionForm
