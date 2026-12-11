@@ -13,8 +13,9 @@ function describe(info) {
   return { text: info.free_tables === 1 ? '1 mesa libre' : `${info.free_tables} mesas libres`, disabled: false };
 }
 
-export default function SlotPicker({ availability, selected, onSelect }) {
-  return services.map((service) => (
+export default function SlotPicker({ availability, selected, onSelect, dinnerOnly = false }) {
+  const shown = dinnerOnly ? services.filter((service) => service.name === 'Cena') : services;
+  return shown.map((service) => (
     <fieldset key={service.name} className="flex flex-col gap-2">
       <legend className="field-label mb-2">{service.name}</legend>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2">

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
+const origins = { bottom: '', left: 'reveal-left', right: 'reveal-right', zoom: 'reveal-zoom' };
+
 // Hace aparecer su contenido cuando entra en pantalla. delay en milisegundos
-export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children }) {
+export default function Reveal({ as: Tag = 'div', delay = 0, from = 'bottom', className = '', children }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -16,7 +18,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal ${visible ? 'reveal-visible' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <Tag ref={ref} className={`reveal ${origins[from]} ${visible ? 'reveal-visible' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </Tag>
   );

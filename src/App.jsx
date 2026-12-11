@@ -9,6 +9,8 @@ import History from './pages/History.jsx';
 import Auth from './pages/Auth.jsx';
 import ResetPassword from './pages/ResetPassword.jsx';
 import Reservations from './pages/Reservations.jsx';
+import Profile from './pages/Profile.jsx';
+import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
 import AdminReservations from './pages/admin/AdminReservations.jsx';
 import AdminMenu from './pages/admin/AdminMenu.jsx';
@@ -18,6 +20,12 @@ const publicPages = {
   '/carta': <Menu />,
   '/salon-privado': <PrivateRoom />,
   '/la-famiglia': <History />,
+  '/contacto': <Contact />,
+  '/mis-datos': (
+    <ProtectedRoute>
+      <Profile />
+    </ProtectedRoute>
+  ),
   '/acceso': <Auth />,
   '/nueva-contrasena': <ResetPassword />,
   '/reservas': (

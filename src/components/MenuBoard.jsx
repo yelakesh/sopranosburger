@@ -55,9 +55,9 @@ export default function MenuBoard() {
 
       <Marquee />
 
-      {filled.length > 0 && <SectionNav sections={filled} />}
-
-      <div className="wrap py-12">
+      <div className="wrap py-6 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-8 lg:py-12">
+        {filled.length > 0 && <SectionNav sections={filled} />}
+        <div className={filled.length > 0 ? 'pt-6 lg:pt-0' : 'lg:col-span-2'}>
         <Toast notice={error} />
         {!sections && !error && <Loading />}
         {sections && filled.length === 0 && <p className="text-muted">Estamos preparando la carta.</p>}
@@ -67,8 +67,7 @@ export default function MenuBoard() {
             <section
               key={section.id}
               id={`carta-${section.id}`}
-              data-section={section.id}
-              className="flex scroll-mt-52 flex-col gap-8"
+              className="flex scroll-mt-40 lg:scroll-mt-28 flex-col gap-8"
               aria-labelledby={`title-${section.id}`}
             >
               {index > 0 && (
@@ -89,6 +88,7 @@ export default function MenuBoard() {
               {isList(section.dishes) ? <DishList dishes={section.dishes} /> : <DishGrid dishes={section.dishes} />}
             </section>
           ))}
+        </div>
         </div>
       </div>
       <BackToTop />

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { cancelReservation, fetchAllReservations, updateReservation } from '../../services/reservations.js';
+import { cancelReservation, fetchAllReservations, fetchRooms, updateReservation } from '../../services/reservations.js';
 import { errorMessage } from '../../lib/errors.js';
-import { DINNER_SLOTS, LUNCH_SLOTS, formatDate, formatTime, todayISO } from '../../lib/format.js';
+import { DINNER_SLOTS, LUNCH_SLOTS, formatDate, formatTime, isPast, todayISO } from '../../lib/format.js';
 import ConfirmModal from '../../components/ConfirmModal.jsx';
 import FormField from '../../components/FormField.jsx';
 import Loading from '../../components/Loading.jsx';
@@ -27,7 +27,8 @@ function peakSlot(list) {
 
 export default function AdminReservations() {
   const [reservations, setReservations] = useState(null);
-  const [date, setDate] = useState(todayISO);
+  const [date, setDate] = useState('');
+  const [roomList, setRoomList] = useState([]);
   const [status, setStatus] = useState('todas');
   const [editing, setEditing] = useState(null);
   const [editError, setEditError] = useState(null);
@@ -45,11 +46,17 @@ export default function AdminReservations() {
 
   useEffect(() => {
     load();
+    fetchRooms()
+      .then(setRoomList)
+      .catch((error) => setNotice({ type: 'error', text: errorMessage(error) }));
   }, [load]);
 
   const ofDate = reservations?.filter((item) => !date || item.date === date) ?? [];
   const confirmed = ofDate.filter((item) => item.status === 'confirmada');
-  const visible = ofDate.filter((item) => status === 'todas' || item.status === status);
+  // Primero las próximas y al final las que ya han pasado
+  const visible = ofDate
+    .filter((item) => status === 'todas' || item.status === status)
+    .sort((a, b) => isPast(a.date, a.time) - isPast(b.date, b.time));
   const metrics = [
     { label: 'Reservas', value: confirmed.length },
     { label: 'Comensales', value: confirmed.reduce((sum, item) => sum + item.guests, 0) },
@@ -63,7 +70,7 @@ export default function AdminReservations() {
     setBusy(true);
     setEditError(null);
     try {
-      await updateReservation({ ...form, id: editing.id, guests: Number(form.guests) });
+      await updateReservation({ ...form, id: editing.id, guests: Number(form.guests), tableId: Number(form.tableId) || null });
       setEditing(null);
       setNotice({ type: 'success', text: `Reserva ${editing.code} modificada.` });
       await load();
@@ -176,6 +183,18 @@ export default function AdminReservations() {
             <FormField label="Turno" id="edit-time" name="time" as="select" defaultValue={formatTime(editing.time)}>
               {[...LUNCH_SLOTS, ...DINNER_SLOTS].map((slot) => (
                 <option key={slot} value={slot}>{slot}</option>
+              ))}
+            </FormField>
+            <FormField
+              label="Tipo de mesa (reservados: viernes a domingo, cena)"
+              id="edit-table"
+              name="tableId"
+              as="select"
+              defaultValue={roomList.some((item) => item.id === editing.table_id) ? editing.table_id : ''}
+            >
+              <option value="">Mesa normal (se asigna sola)</option>
+              {roomList.map((item) => (
+                <option key={item.id} value={item.id}>{item.name}</option>
               ))}
             </FormField>
             <FormField label="Personas" id="edit-guests" name="guests" type="number" min={1} max={14} defaultValue={editing.guests} required />

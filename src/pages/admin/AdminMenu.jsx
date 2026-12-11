@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { deleteDish, deleteSection, fetchMenu, saveDish, saveSection } from '../../services/menu.js';
 import { errorMessage } from '../../lib/errors.js';
 import ConfirmModal from '../../components/ConfirmModal.jsx';
@@ -7,6 +8,9 @@ import Toast from '../../components/Toast.jsx';
 import SectionForm from './SectionForm.jsx';
 import DishForm from './DishForm.jsx';
 import MenuSection from './MenuSection.jsx';
+import { SectionDropdown, SectionLinks, scrollToId } from '../../components/SectionList.jsx';
+import { useAdminSlot } from '../../context/AdminSlot.js';
+import { useActiveSection } from '../../lib/useActiveSection.js';
 
 export default function AdminMenu() {
   const [sections, setSections] = useState(null);
@@ -17,6 +21,10 @@ export default function AdminMenu() {
   const [notice, setNotice] = useState(null);
   const [formError, setFormError] = useState(null);
   const [busy, setBusy] = useState(false);
+
+  const adminSlot = useAdminSlot();
+  const navItems = sections?.map((item) => ({ id: `section-${item.id}`, label: item.name, count: item.dishes.length })) ?? [];
+  const activeSection = useActiveSection(navItems.map((item) => item.id).join(','));
 
   const load = useCallback(
     () =>
@@ -83,14 +91,14 @@ export default function AdminMenu() {
       {!sections && <Loading />}
       {sections?.length === 0 && <p className="text-muted">Crea la primera sección para empezar la carta.</p>}
 
-      {sections?.length > 0 && (
-        <nav aria-label="Ir a una sección" className="flex flex-wrap gap-2">
-          {sections.map((item) => (
-            <a key={item.id} href={`#section-${item.id}`} className="chip inline-flex items-center">
-              {item.name} ({item.dishes.length})
-            </a>
-          ))}
-        </nav>
+      {navItems.length > 0 && (
+        <SectionDropdown items={navItems} active={activeSection} onSelect={scrollToId} className="sticky top-0 z-30 bg-surface py-2 lg:hidden" />
+      )}
+      {adminSlot && navItems.length > 0 && createPortal(
+        <nav aria-label="Secciones de la carta">
+          <SectionLinks items={navItems} active={activeSection} onSelect={scrollToId} />
+        </nav>,
+        adminSlot,
       )}
 
       {sections?.map((item) => (

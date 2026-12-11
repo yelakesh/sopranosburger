@@ -6,7 +6,7 @@ export default function MenuSection({ section, onAddDish, onEditDish, onDeleteDi
   const count = section.dishes.length;
 
   return (
-    <section id={`section-${section.id}`} className="card scroll-mt-4" aria-labelledby={titleId}>
+    <section id={`section-${section.id}`} className="card scroll-mt-20 lg:scroll-mt-4" aria-labelledby={titleId}>
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-outline p-4">
         <div>
           <h2 id={titleId} className="text-2xl">{section.name}</h2>

@@ -5,14 +5,14 @@ import Loading from '../components/Loading.jsx';
 
 export default function ProtectedRoute({ adminOnly = false, children }) {
   const { user, isAdmin, loading } = useAuth();
-  const { path, navigate } = useRouter();
+  const { path, search, navigate } = useRouter();
   const allowed = Boolean(user) && (!adminOnly || isAdmin);
 
   useEffect(() => {
     if (loading || allowed) return;
-    const target = user ? '/' : `/acceso?destino=${encodeURIComponent(path)}`;
+    const target = user ? '/' : `/acceso?destino=${encodeURIComponent(path + search)}`;
     navigate(target, { replace: true });
-  }, [loading, allowed, user, path, navigate]);
+  }, [loading, allowed, user, path, search, navigate]);
 
   if (loading || !allowed) return <Loading />;
   return children;

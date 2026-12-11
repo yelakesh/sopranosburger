@@ -1,17 +1,13 @@
 import Link from '../router/Link.jsx';
 import Logo from './Logo.jsx';
+import { contact, schedule } from '../lib/contact.js';
 
 const pages = [
   { to: '/carta', label: 'La carta' },
   { to: '/salon-privado', label: 'Salón privado' },
   { to: '/la-famiglia', label: 'La famiglia' },
+  { to: '/contacto', label: 'Contacto' },
   { to: '/reservas', label: 'Reservar mesa' },
-];
-
-const schedule = [
-  { day: 'Mediodía · martes a domingo', hours: '13:00 – 16:00' },
-  { day: 'Noche · martes a domingo', hours: '20:00 – 23:30' },
-  { day: 'Lunes', hours: 'Cerrado' },
 ];
 
 const technologies = ['React', 'JavaScript', 'Tailwind CSS', 'Supabase'];
@@ -60,9 +56,13 @@ export default function Footer() {
         <section aria-labelledby="footer-address" className="flex flex-col gap-4">
           <h2 id="footer-address" className={titleClass}>Dónde estamos</h2>
           <address className="text-sm text-muted not-italic">
-            Calle de los Soprano, 44
+            {contact.address}
             <br />
-            Chamberí, Madrid
+            {contact.city}
+            <br />
+            <a href={contact.phoneHref} className="hover:text-accent">{contact.phone}</a>
+            <br />
+            <a href={`mailto:${contact.email}`} className="hover:text-accent">{contact.email}</a>
           </address>
         </section>
       </div>

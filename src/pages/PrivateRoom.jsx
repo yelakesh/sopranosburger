@@ -1,27 +1,13 @@
 import Link from '../router/Link.jsx';
+import PageHero from '../components/PageHero.jsx';
+import Marquee from '../components/menu/Marquee.jsx';
+import Reveal from '../components/menu/Reveal.jsx';
+import { rooms } from '../lib/rooms.js';
 
-const rooms = [
-  {
-    name: 'El Booth del Bada Bing',
-    size: '4 – 6 personas',
-    badge: 'Booth VIP',
-    text: 'Sofá semicircular de cuero rojo en esquina, luz tenue de latón y acceso prioritario a la coctelería clásica.',
-    times: '20:30 / 22:30',
-  },
-  {
-    name: "La Trastienda de Satriale's",
-    size: '6 – 8 personas',
-    badge: 'Más solicitado',
-    text: 'Mesa imperial de nogal aislada por cortina de terciopelo burdeos. Ideal para cerrar tratos o cenas íntimas.',
-    times: '14:00 / 21:30',
-  },
-  {
-    name: 'Salón Nuovo Vesuvio',
-    size: '10 – 14 personas',
-    badge: 'Salón cerrado',
-    text: 'Comedor privado completo con camarero exclusivo, música ambiental a medida y opción de menú cerrado.',
-    times: 'Mediodía y noche',
-  },
+const steps = [
+  { title: 'Elige reservado', text: 'Según cuántos seáis: Booth, Trastienda o el Salón Nuovo Vesuvio.' },
+  { title: 'Fecha y turno', text: 'Viernes, sábado o domingo, en cualquier turno de cena.' },
+  { title: 'Confirmado', text: 'Recibes tu código al momento. Puedes cancelarlo desde «Mis reservas».' },
 ];
 
 const groupMenus = [
@@ -54,79 +40,87 @@ const hoverCard =
 const hoverButton =
   'btn-ghost mt-auto transition-colors group-hover:border-crimson group-hover:bg-crimson group-hover:text-white';
 
+function showMenus(event) {
+  event.preventDefault();
+  document.getElementById('menus-grupo').scrollIntoView();
+}
+
 export default function PrivateRoom() {
   return (
     <>
-      <section className="border-b border-outline bg-lowest">
-        <div className="wrap grid gap-8 py-12 lg:grid-cols-2 lg:items-center">
-          <div className="flex flex-col items-start gap-6">
-            <p className="eyebrow">Reservados VIP · Puerta cerrada</p>
-            <h1 className="text-4xl xl:text-5xl">El reservado del Capo. Cenas sin testigos.</h1>
-            <p className="text-muted">
-              Tres espacios privados tras cortinas de terciopelo para cenas de grupo, celebraciones o reuniones
-              discretas. Servicio directo de parrilla y barra clásica.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/reservas" className="btn-primary">
-                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="4" y="11" width="16" height="10" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                </svg>
-                Solicitar reservado
-              </Link>
-              <a href="#menus-grupo" className="btn-accent">Ver menús de grupo</a>
-            </div>
-          </div>
-          <figure className="card overflow-hidden">
-            <img
-              src="/img/trastienda.jpg"
-              alt="Mesa privada en el reservado VIP de Soprano's Burger"
-              className="h-72 w-full object-cover md:h-105"
-            />
-            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-outline bg-low px-6 py-4">
-              <span className="font-semibold">La Trastienda de Satriale&apos;s</span>
-              <span className="font-mono text-xs text-accent">Hasta 14 comensales</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+      <PageHero
+        image="/img/trastienda.jpg"
+        eyebrow="Reservados VIP · Puerta cerrada"
+        title="El reservado del Capo. Cenas sin testigos."
+        text="Tres espacios privados tras cortinas de terciopelo para cenas de grupo, celebraciones o reuniones discretas. De viernes a domingo, en horario de cena."
+      >
+        <Link to="/reservas?salon=Booth%20del%20Bada%20Bing" className="btn-primary">Solicitar reservado</Link>
+        <a href="#menus-grupo" className="btn-accent" onClick={showMenus}>Ver menús de grupo</a>
+      </PageHero>
+
+      <Marquee />
 
       <section className="border-b border-outline">
-        <div className="wrap flex flex-col gap-8 py-12">
-          <header className="flex flex-col gap-2 border-b border-outline pb-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">Nuestros espacios</p>
-              <h2 className="text-3xl md:text-4xl">Elige tu mesa privada</h2>
-            </div>
-            <p className="text-sm text-muted">Reserva directa con tu cuenta de cliente</p>
-          </header>
-          <div className="grid gap-6 md:grid-cols-3">
-            {rooms.map((room) => (
-              <article key={room.name} className={`${hoverCard} gap-4 p-6 border-outline`}>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-sm bg-badge px-2 py-1 text-xs font-semibold uppercase tracking-wider text-on-badge transition-colors group-hover:bg-crimson group-hover:text-white">
-                    {room.size}
-                  </span>
-                  <span className="font-mono text-xs text-accent">{room.badge}</span>
-                </div>
-                <h3 className="text-2xl">{room.name}</h3>
-                <p className="text-sm text-muted">{room.text}</p>
-                <p className="mt-auto border-t border-outline pt-4 font-mono text-xs text-muted">Turnos: {room.times} H</p>
-              </article>
+        <div className="wrap flex flex-col gap-8 py-16">
+          <Reveal as="header" className="text-center">
+            <p className="eyebrow">Nuestros espacios</p>
+            <h2 className="text-3xl md:text-4xl">Elige tu mesa privada</h2>
+          </Reveal>
+          <ul className="grid gap-6 md:grid-cols-3">
+            {rooms.map((room, index) => (
+              <Reveal as="li" key={room.name} delay={index * 180}>
+                <article className={`${hoverCard} h-full overflow-hidden border-outline`}>
+                  <div className="overflow-hidden">
+                    <img src={room.image} alt={room.title} loading="lazy" className="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  </div>
+                  <div className="flex flex-1 flex-col gap-4 p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-sm bg-badge px-2 py-1 text-xs font-semibold uppercase tracking-wider text-on-badge transition-colors group-hover:bg-crimson group-hover:text-white">
+                        {room.min} – {room.max} personas
+                      </span>
+                      <span className="font-mono text-xs text-accent">{room.badge}</span>
+                    </div>
+                    <h3 className="text-2xl">{room.title}</h3>
+                    <p className="text-sm text-muted">{room.text}</p>
+                    <p className="mt-auto border-t border-outline pt-4 font-mono text-xs text-muted">Vie – Dom · 20:00 – 23:30</p>
+                    <Link to={`/reservas?salon=${encodeURIComponent(room.name)}`} className={hoverButton}>
+                      Reservar este salón
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section id="menus-grupo" className="bg-low">
+      <section className="border-b border-outline bg-lowest" aria-labelledby="steps-title">
+        <div className="wrap flex flex-col gap-8 py-16">
+          <h2 id="steps-title" className="text-center text-3xl md:text-4xl">Cómo reservar</h2>
+          <ol className="grid gap-8 md:grid-cols-3">
+            {steps.map((step, index) => (
+              <Reveal as="li" from="zoom" key={step.title} delay={index * 220} className="flex flex-col items-center gap-3 text-center">
+                <span className="flex size-16 items-center justify-center rounded-full border-2 border-accent font-display text-2xl text-accent" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <h3 className="text-xl">{step.title}</h3>
+                <p className="max-w-md text-sm text-muted">{step.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="menus-grupo" className="scroll-mt-20 bg-low">
         <div className="wrap flex flex-col gap-8 py-12">
           <header>
             <p className="eyebrow">Gastronomía para grupos</p>
             <h2 className="text-3xl md:text-4xl">Menús de la casa</h2>
           </header>
           <div className="grid gap-6 md:grid-cols-2">
-            {groupMenus.map((menu) => (
-              <article key={menu.name} className={`${hoverCard} gap-6 p-8 ${menu.featured ? 'border-accent' : 'border-outline'}`}>
+            {groupMenus.map((menu, index) => (
+              <Reveal key={menu.name} from={index === 0 ? 'left' : 'right'}>
+              <article className={`${hoverCard} h-full gap-6 p-8 ${menu.featured ? 'border-accent' : 'border-outline'}`}>
                 <div className="flex items-baseline justify-between gap-4 border-b border-outline pb-4">
                   <h3 className="text-2xl">{menu.name}</h3>
                   <span className="font-mono text-xl text-accent">
@@ -142,6 +136,7 @@ export default function PrivateRoom() {
                   Reservar con {menu.name}
                 </Link>
               </article>
+              </Reveal>
             ))}
           </div>
         </div>

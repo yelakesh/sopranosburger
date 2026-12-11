@@ -1,23 +1,37 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
-import { cancelReservation, createReservation, fetchAvailability, fetchMyReservations } from '../services/reservations.js';
+import { cancelReservation, createReservation, fetchAvailability, fetchMyReservations, fetchRooms } from '../services/reservations.js';
 import { errorMessage } from '../lib/errors.js';
-import { addDaysISO, formatDate, formatTime, isMonday, isPast, todayISO } from '../lib/format.js';
+import { addDaysISO, formatDate, formatTime, isMonday, isPast, isRoomDay, todayISO } from '../lib/format.js';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import FormField from '../components/FormField.jsx';
 import SlotPicker from '../components/SlotPicker.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import Toast from '../components/Toast.jsx';
+import TableChoice from '../components/TableChoice.jsx';
+import { useRouter } from '../router/Router.jsx';
+import { rooms } from '../lib/rooms.js';
 
 function firstOpenDay() {
   const today = todayISO();
   return isMonday(today) ? addDaysISO(today, 1) : today;
 }
 
+function nextRoomDay(isoDate) {
+  let day = isoDate;
+  while (!isRoomDay(day)) day = addDaysISO(day, 1);
+  return day;
+}
+
 export default function Reservations() {
   const { user } = useAuth();
-  const [date, setDate] = useState(firstOpenDay);
-  const [guests, setGuests] = useState(2);
+  const { search, hash } = useRouter();
+  // Desde Salón privado se llega con ?salon=nombre
+  const [room, setRoom] = useState(() => rooms.find((item) => item.name === new URLSearchParams(search).get('salon')) ?? null);
+  const [isPrivate, setPrivate] = useState(room !== null);
+  const [roomIds, setRoomIds] = useState(null);
+  const [date, setDate] = useState(() => (room ? nextRoomDay(firstOpenDay()) : firstOpenDay()));
+  const [guests, setGuests] = useState(room?.min ?? 2);
   const [slot, setSlot] = useState(null);
   const [notes, setNotes] = useState('');
   const [availability, setAvailability] = useState(null);
@@ -29,6 +43,12 @@ export default function Reservations() {
   const [version, setVersion] = useState(0);
 
   const closed = Boolean(date) && isMonday(date);
+  const wrongDay = isPrivate && Boolean(date) && !isRoomDay(date);
+  const tableId = isPrivate ? roomIds?.find((item) => item.name === room?.name)?.id : null;
+  // Sin reservado elegido todavía no se pueden consultar turnos
+  const ready = Boolean(date) && !closed && !wrongDay && (!isPrivate || Boolean(tableId));
+  const minGuests = isPrivate ? (room?.min ?? 4) : 1;
+  const maxGuests = isPrivate ? (room?.max ?? 14) : 6;
   const showError = useCallback((error) => setNotice({ type: 'error', text: errorMessage(error) }), []);
 
   useEffect(() => {
@@ -36,10 +56,19 @@ export default function Reservations() {
   }, [user.id, version, showError]);
 
   useEffect(() => {
+    fetchRooms().then(setRoomIds).catch(showError);
+  }, [showError]);
+
+  const loaded = reservations !== null;
+  useEffect(() => {
+    if (loaded && hash === '#mis-reservas') document.getElementById('mis-reservas').scrollIntoView();
+  }, [loaded, hash]);
+
+  useEffect(() => {
     let active = true;
     setAvailability(null);
-    if (date && !isMonday(date)) {
-      fetchAvailability(date, guests)
+    if (ready) {
+      fetchAvailability(date, guests, tableId)
         .then((data) => active && setAvailability(data))
         .catch((error) => active && showError(error));
     }
@@ -47,7 +76,17 @@ export default function Reservations() {
     return () => {
       active = false;
     };
-  }, [date, guests, version, showError]);
+  }, [ready, date, guests, tableId, version, showError]);
+
+  function chooseTable(privateRoom, selectedRoom) {
+    setPrivate(privateRoom);
+    setRoom(selectedRoom);
+    setSlot(null);
+    const min = selectedRoom?.min ?? (privateRoom ? 4 : 1);
+    const max = selectedRoom?.max ?? (privateRoom ? 14 : 6);
+    setGuests((value) => Math.min(Math.max(value, min), max));
+    if (privateRoom && date && !isRoomDay(date)) setDate(nextRoomDay(date));
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -57,7 +96,7 @@ export default function Reservations() {
     }
     setBusy(true);
     try {
-      const created = await createReservation({ date, time: slot, guests, notes });
+      const created = await createReservation({ date, time: slot, guests, notes, tableId });
       setNotice({ type: 'success', text: `Reserva ${created.code} confirmada para el ${formatDate(date)} a las ${slot}.` });
       setSlot(null);
       setNotes('');
@@ -98,9 +137,11 @@ export default function Reservations() {
         <section className="card flex flex-col gap-6 p-4 md:p-6" aria-labelledby="new-title">
           <h2 id="new-title" className="text-2xl">Nueva reserva</h2>
           <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+            <TableChoice isPrivate={isPrivate} room={room} onChange={chooseTable} />
+
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField
-                label="1. Fecha"
+                label="2. Fecha"
                 id="date"
                 type="date"
                 min={todayISO()}
@@ -113,7 +154,7 @@ export default function Reservations() {
                 required
               />
               <FormField
-                label="2. Número de personas"
+                label="3. Número de personas"
                 id="guests"
                 as="select"
                 value={guests}
@@ -122,7 +163,7 @@ export default function Reservations() {
                   setSlot(null);
                 }}
               >
-                {Array.from({ length: 14 }, (_, index) => index + 1).map((number) => (
+                {Array.from({ length: maxGuests - minGuests + 1 }, (_, index) => index + minGuests).map((number) => (
                   <option key={number} value={number}>
                     {number} {number === 1 ? 'persona' : 'personas'}
                   </option>
@@ -131,11 +172,20 @@ export default function Reservations() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <p className="field-label">3. Turno · la mesa es tuya durante 90 minutos</p>
-              {closed ? (
+              <p className="field-label">4. Turno · la mesa es tuya durante 90 minutos</p>
+              {isPrivate && !room ? (
+                <p className="text-sm text-muted">Elige primero uno de los tres reservados.</p>
+              ) : wrongDay ? (
+                <div className="flex flex-col items-start gap-3">
+                  <Toast notice={{ type: 'error', text: 'Los reservados solo abren viernes, sábado y domingo en horario de cena.' }} />
+                  <button type="button" className="btn-accent" onClick={() => { setDate(nextRoomDay(date)); setSlot(null); }}>
+                    Ir al siguiente día disponible
+                  </button>
+                </div>
+              ) : closed ? (
                 <Toast notice={{ type: 'error', text: 'Los lunes estamos cerrados. Elige otro día.' }} />
               ) : (
-                <SlotPicker availability={availability} selected={slot} onSelect={setSlot} />
+                <SlotPicker availability={availability} selected={slot} onSelect={setSlot} dinnerOnly={isPrivate} />
               )}
             </div>
 
@@ -147,13 +197,13 @@ export default function Reservations() {
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
             />
-            <button type="submit" className="btn-primary" disabled={busy || closed || !slot}>
+            <button type="submit" className="btn-primary" disabled={busy || !ready || !slot}>
               Confirmar reserva
             </button>
           </form>
         </section>
 
-        <aside className="flex flex-col gap-4" aria-labelledby="list-title">
+        <aside id="mis-reservas" className="flex scroll-mt-28 flex-col gap-4" aria-labelledby="list-title">
           <div className="flex items-center justify-between gap-4">
             <h2 id="list-title" className="text-2xl">Tus reservas</h2>
             <span className="font-mono text-xs text-muted">{activeCount} activas</span>

@@ -1,12 +1,17 @@
 import Link from '../router/Link.jsx';
 import FeaturedMenu from '../components/FeaturedMenu.jsx';
+import Marquee from '../components/menu/Marquee.jsx';
+import Reveal from '../components/menu/Reveal.jsx';
+import HomeStats from '../components/home/HomeStats.jsx';
+import HomeExperience from '../components/home/HomeExperience.jsx';
+import HomeRooms from '../components/home/HomeRooms.jsx';
 
 export default function Home() {
   return (
     <>
       <section className="border-b border-outline bg-lowest">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-[5fr_7fr]">
-          <div className="flex flex-col justify-between gap-8 px-4 py-12 md:px-8 lg:border-r lg:border-outline">
+          <div className="hero-stagger flex flex-col justify-between gap-8 px-4 py-12 md:px-8 lg:border-r lg:border-outline">
             <div className="flex flex-col items-start gap-6">
               <p className="eyebrow flex items-center gap-2">
                 <span className="size-2.5 rounded-full bg-crimson" aria-hidden="true" />
@@ -42,13 +47,15 @@ export default function Home() {
             </div>
           </div>
 
-          <figure className="flex min-w-0 flex-col bg-container">
-            <img
-              src="/img/platodelcapo.jpg"
-              alt="La Tony Soprano en mesa de club privado"
-              className="h-72 w-full object-cover md:h-135 lg:h-auto lg:min-h-135 lg:flex-1"
-            />
-            <figcaption className="flex flex-wrap items-center justify-between gap-4 border-t border-outline bg-low px-4 py-4 md:px-8">
+          <figure className="flex min-w-0 flex-col overflow-hidden bg-container">
+            <div className="relative h-72 overflow-hidden md:h-135 lg:h-auto lg:min-h-135 lg:flex-1">
+              <img
+                src="/img/platodelcapo.jpg"
+                alt="La Tony Soprano en mesa de club privado"
+                className="hero-zoom absolute inset-0 size-full object-cover"
+              />
+            </div>
+            <figcaption className="relative flex flex-wrap items-center justify-between gap-4 border-t border-outline bg-low px-4 py-4 md:px-8">
               <div className="flex flex-wrap items-center gap-4">
                 <span className="rounded-sm bg-badge px-2 py-1 text-xs font-semibold uppercase tracking-wider text-on-badge">
                   Plato del Capo
@@ -61,17 +68,20 @@ export default function Home() {
         </div>
       </section>
 
+      <Marquee />
+      <HomeStats />
       <FeaturedMenu />
+      <HomeExperience />
+      <Marquee reverse />
+      <HomeRooms />
 
       <section className="border-t border-outline bg-low">
-        <div className="wrap flex flex-col items-start gap-6 py-12 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="eyebrow">Acceso de clientes</p>
-            <h2 className="text-3xl md:text-4xl">Asegura tu mesa para esta noche</h2>
-            <p className="text-sm text-muted">Inicia sesión como cliente para elegir fecha, franja horaria y confirmar tu reserva sin solapamientos.</p>
-          </div>
-          <Link to="/reservas" className="btn-primary">Entrar y reservar</Link>
-        </div>
+        <Reveal from="zoom" className="wrap flex flex-col items-center gap-6 py-20 text-center">
+          <p className="eyebrow">Acceso de clientes</p>
+          <h2 className="text-3xl md:text-5xl">Asegura tu mesa para esta noche</h2>
+          <p className="max-w-md text-muted">Inicia sesión para elegir fecha, turno y confirmar tu reserva sin solapamientos.</p>
+          <Link to="/reservas" className="btn-primary pulse-ring min-h-12">Reservar mesa</Link>
+        </Reveal>
       </section>
     </>
   );

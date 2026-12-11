@@ -10,6 +10,8 @@ export const formatPrice = (price) => priceFormat.format(price);
 export const formatDate = (isoDate) => dateFormat.format(new Date(`${isoDate}T12:00:00`));
 export const formatTime = (time) => time.slice(0, 5);
 export const isMonday = (isoDate) => new Date(`${isoDate}T12:00:00`).getDay() === 1;
+// Los reservados abren viernes, sábado y domingo
+export const isRoomDay = (isoDate) => [5, 6, 0].includes(new Date(`${isoDate}T12:00:00`).getDay());
 export const todayISO = () => madridDate.format(new Date());
 
 export function addDaysISO(isoDate, days) {

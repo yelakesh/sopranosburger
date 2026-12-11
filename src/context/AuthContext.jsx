@@ -30,6 +30,12 @@ export function AuthProvider({ children }) {
     };
   }, [userId]);
 
+  // Vuelve a leer el perfil después de editarlo
+  async function refreshProfile() {
+    const { data } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+    setProfile(data);
+  }
+
   const currentProfile = profile && profile.id === userId ? profile : null;
   const loading = session === undefined || Boolean(userId && profile === undefined) || Boolean(userId && profile && profile.id !== userId);
 
@@ -38,6 +44,7 @@ export function AuthProvider({ children }) {
     profile: currentProfile,
     isAdmin: currentProfile?.role === 'admin',
     loading,
+    refreshProfile,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

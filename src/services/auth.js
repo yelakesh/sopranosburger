@@ -35,3 +35,7 @@ export async function requestPasswordReset(email) {
 export async function updatePassword(password) {
   return unwrap(await supabase.auth.updateUser({ password }));
 }
+
+export async function updateProfile({ fullName, phone }) {
+  return unwrap(await supabase.rpc('update_my_profile', { p_full_name: fullName, p_phone: phone }));
+}
