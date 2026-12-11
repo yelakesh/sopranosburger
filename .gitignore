@@ -4,3 +4,6 @@ dist
 .DS_Store
 
 .claude/settings.local.json
+
+# Instrucciones locales del asistente
+CLAUDE.md
