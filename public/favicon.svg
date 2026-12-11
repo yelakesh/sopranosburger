@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Hamburguesa con sombrero de capo: negro y rojo -->
+  <rect width="64" height="64" rx="12" fill="#0c0909"/>
+  <!-- Copa del sombrero, cinta y ala -->
+  <path fill="#d0222e" d="M17 30 L20 13 Q21 8 26 10 L32 13 L38 10 Q43 8 44 13 L47 30 Z"/>
+  <path fill="#0c0909" d="M18.2 23 H45.8 L46.5 27.5 H17.5 Z"/>
+  <rect x="5" y="30" width="54" height="7" rx="3.5" fill="#d0222e"/>
+  <!-- Carne y pan inferior -->
+  <rect x="12" y="41" width="40" height="6" rx="3" fill="#7f141c"/>
+  <path fill="#d0222e" d="M13 50 H51 V51 Q51 57 45 57 H19 Q13 57 13 51 Z"/>
+</svg>
